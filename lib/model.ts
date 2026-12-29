@@ -9,7 +9,6 @@ export const projectSchema=z.object({
  approved:z.record(z.string(),z.object({value:z.number(),runId:z.string(),source:z.string(),date:z.string()})).optional(),revision:z.number().int().nonnegative(),updated:z.string()
 }).refine(p=>p.conditioned<=p.area,{message:'Conditioned area must fit within total floor area.'});
 export type Project=z.infer<typeof projectSchema>;
-export const newProject=():Project=>({id:crypto.randomUUID(),name:'',type:'Office',partner:'',location:'',climate:'Unspecified',area:1000,conditioned:800,siteArea:1000,occupants:50,floors:1,height:3,orientation:0,hours:2400,latitude:null,longitude:null,tariff:null,waterTariff:null,gridFactor:null,budget:null,life:30,wallArea:null,envelope:'',windows:'',hvac:'',water:'',materials:'',zones:[],revision:0,updated:new Date().toISOString()});
 export type Saved={id:string;title:string;kind:'Calculation'|'Analysis';unit:string;value:number|null;calculatorId?:string;inputs:Record<string,unknown>;results:Record<string,unknown>;steps:string[];assumptions:string[];source:string;formula:string;projectId:string;revision:number;createdAt:string};
 export type Material={id:string;name:string;density:number|null;k:number|null;heat:number|null;thickness:number|null;ef:number|null;cost:number|null;year:string;region:string;source:string;boundary:string};
 export type Scenario={id:string;projectId:string;name:string;values:Record<string,number|null>;targets:Record<string,number|null>;source:string;date:string};

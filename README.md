@@ -1,6 +1,6 @@
 # SDI Building Performance Lab
 
-A project workspace for Solar Decathlon India teams. Read the 20 supplied Word documents as 12 learning modules, use 168 engineering calculators, and compare design alternatives with a common set of building inputs.
+A shared learning library for Solar Decathlon India teams. Read the 20 supplied Word documents as 12 learning modules, use 168 engineering calculators, and compare design alternatives. Learners can access the full library directly.
 
 ## Run locally
 
@@ -8,13 +8,13 @@ Use Node.js 22.12 or later and npm. From this directory, run `npm ci` and `npm r
 
 ## Use the lab
 
-1. Create a project and enter its area, climate, occupancy, schedules, floor zones and dated utility assumptions.
-2. Open a calculator from the library or engineering toolkit. Replace the labelled example inputs or load applicable project values. Advanced mode supports available unit conversions, sensitivity and saved-run comparison. Learning mode exposes the procedure.
-3. Save a run to keep its inputs and source. Where a compatible downstream input exists, explicitly approve the result for that project. Reopen affected calculations after a project revision and save the recalculated result.
+1. Browse the SLM library and open a module, select a reading mode or download the original Word document.
+2. Open a calculator from the library or engineering toolkit. Replace the labelled example inputs with the values for your exercise. Advanced mode supports available unit conversions, sensitivity and saved-run comparison. Learning mode exposes the procedure.
+3. Save a run to keep its inputs and source. Study and revision exercises use the same equations.
 4. Open the building analysis lab for a layered envelope study, critical services, monthly water balance, energy profiles, cash flow, system schematics and hazard screening. Import measured weather or external simulation outputs in the climate and analysis tools.
 5. Add baseline and proposed scenarios using consistent units and boundaries. Record targets and assumptions. Export report tables as CSV or Excel, structured JSON, printable HTML or PDF using the browser print dialog.
 
-Project records, annotations and saved results are stored on this browser and origin using IndexedDB. Use Settings to export workspace data. Local and hosted copies have separate browser storage.
+Study progress, annotations and saved results are stored on this browser and origin using IndexedDB. Use Settings to export workspace data. Local and hosted copies have separate browser storage.
 
 ## Curriculum and engineering evidence
 

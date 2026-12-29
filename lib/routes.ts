@@ -1,7 +1,6 @@
-import { LayoutDashboard, BookOpen, Calculator, FunctionSquare, Layers3, Sun, Boxes, LibraryBig, Lightbulb, FolderOpen, GitCompareArrows, FileOutput, GraduationCap, Settings2 } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Calculator, FunctionSquare, Layers3, Sun, Boxes, LibraryBig, Lightbulb, GitCompareArrows, FileOutput, GraduationCap, Settings2 } from 'lucide-react';
 export const pages = [
- {id:'', title:'Dashboard', icon:LayoutDashboard, group:'Workspace'},
- {id:'projects',title:'Project workspace',icon:FolderOpen,group:'Workspace'},
+ {id:'', title:'Dashboard', icon:LayoutDashboard, group:'Overview'},
  {id:'library',title:'SLM library',icon:BookOpen,group:'Learning'},
  {id:'formulas',title:'Formula library',icon:FunctionSquare,group:'Learning'},
  {id:'study',title:'Study & revision',icon:GraduationCap,group:'Learning'},

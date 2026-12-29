@@ -1,18 +1,17 @@
 import {test,expect} from '@playwright/test';
 test('all navigation destinations load, search finds original content',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await expect(page.getByRole('heading',{name:'Workspace overview'})).toBeVisible();
+ await page.goto('/');await expect(page.getByRole('heading',{name:'Learning overview'})).toBeVisible();
  const urls=await page.getByRole('navigation').getByRole('link').evaluateAll(links=>links.map(a=>(a as HTMLAnchorElement).href));
  for(const url of new Set([...urls,'http://localhost:4173/settings/'])){await page.goto(url); await expect(page.locator('main h1').first()).toBeVisible();}
  await page.keyboard.press('Control+k');await page.getByRole('textbox',{name:'Search all content'}).fill('psychrometric');
  await expect(page.locator('.hit-list a').first()).toBeVisible();expect(errors).toEqual([]);
 });
-test('project to verified calculation to exported record survives reload',async({page})=>{
- await page.goto('/projects/?item=new');await page.getByLabel('Project name',{exact:true}).fill('Design test office');
- await page.getByRole('button',{name:'Save project',exact:true}).click();
- await expect(page.getByText('Active',{exact:true})).toBeVisible();
+test('a learner can save and export a verified calculation without project setup',async({page})=>{
+ await page.goto('/');await expect(page.getByRole('link',{name:'Browse all modules'})).toHaveAttribute('href','/library/');
+ await expect(page.locator('a[href^="/projects"]')).toHaveCount(0);
  await page.goto('/calculators/?item=epi');await expect(page.locator('.result-value')).toContainText('60');
- await page.getByRole('button',{name:'Use Design test office inputs'}).click();await expect(page.locator('.result-value')).toContainText('120');
+ await page.getByLabel(/Applicable floor area/).fill('1000');await expect(page.locator('.result-value')).toContainText('120');
  await page.getByRole('button',{name:'Save result',exact:true}).click();await expect(page.getByRole('status')).toContainText('saved');
  await page.goto('/reports/');await page.getByLabel('Report type').selectOption('Saved calculation or analysis');
  await expect(page.locator('article')).toContainText('120');const download=page.waitForEvent('download');await page.getByRole('button',{name:'JSON',exact:true}).click();expect((await download).suggestedFilename()).toContain('Energy Performance Index');

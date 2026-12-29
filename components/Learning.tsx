@@ -171,7 +171,7 @@ function Reader({ module }: { module: Module }) {
         </div>}
         {mode === 'Office application' && <div className="learn-pane"><h2>Apply this module to an office</h2><Bullets items={module.applications} />
           <ConceptDiagram module={module} /><RelatedTools module={module} />
-          <Link className="learn-button" href={href('projects')}>Open project workspace</Link>
+          <Link className="learn-button" href={href('analysis')}>Explore the analysis lab</Link>
         </div>}
         {mode !== 'Office application' && <div className="learn-pane learn-supplement"><ConceptDiagram module={module} /><RelatedTools module={module} /></div>}
       </div>
