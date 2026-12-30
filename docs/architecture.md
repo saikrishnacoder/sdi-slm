@@ -5,6 +5,7 @@ The Next.js App Router exports a learning dashboard and 12 library and tool rout
 | Layer | Responsibility |
 |---|---|
 | app and components | App Router, responsive workspace, light/dark appearance, accessible dialogs, readers and report views |
+| app/theme.css, lib/brand.ts and components/BrandLogo.tsx | Light and dark theme colours, chart colours and the supplied SDI logo used by navigation and page metadata |
 | data/curriculum.json and source-materials | Extracted, attributed passages and tables plus repository-only original files |
 | lib/calculations | Declarative formula registry, input domains, deterministic functions, assumptions, worked values and references |
 | lib/units | Explicit supported unit conversions |

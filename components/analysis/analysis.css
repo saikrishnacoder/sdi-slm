@@ -9,14 +9,14 @@
 .ba button:hover,.ba .ba-file:hover {border-color:var(--ba-accent)}
 .ba button:disabled {cursor:default;opacity:.45}
 .ba button:focus-visible,.ba input:focus-visible,.ba textarea:focus-visible,.ba select:focus-visible,.ba summary:focus-visible,.ba-file:focus-within {outline:2px solid var(--ba-accent);outline-offset:2px}
-.ba .ba-primary {background:var(--ba-accent);color:white;border-color:var(--ba-accent)}
+.ba .ba-primary {background:var(--ba-accent);color:var(--on-primary);border-color:var(--ba-accent)}
 .ba-tabs {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 .ba-tabs button {border-radius:20px;background:transparent}
 .ba-tabs button[aria-pressed=true] {background:var(--ba-wash);color:var(--ba-accent);border-color:var(--ba-accent)}
 .ba-card {background:var(--ba-card);border:1px solid var(--ba-line);border-radius:12px;padding:clamp(16px,2vw,25px);display:grid;gap:16px;min-width:0;align-content:start}
 .ba-card>header {display:flex;justify-content:space-between;align-items:start;gap:12px}
 .ba-card>header p,.ba .ba-note,.ba figcaption {color:var(--ba-muted);margin-top:4px}
-.ba .ba-alert {padding:10px 12px;border-left:3px solid #cb713e;background:var(--ba-wash)}
+.ba .ba-alert {padding:10px 12px;border-left:3px solid var(--chart-gold);background:var(--ba-wash)}
 .ba-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
 .ba-split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ba-wide-split {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:18px}

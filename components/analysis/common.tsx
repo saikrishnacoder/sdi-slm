@@ -1,4 +1,7 @@
 'use client';
+import {SegmentedControl} from '../ui/SegmentedControl';
+import {download} from '@/lib/download';
+export {download};
 import { useId, useState, type ReactNode } from 'react';
 import { Save, Download } from 'lucide-react';
 import type { AnalysisProps, AnalysisSnapshot } from '../../lib/analysis/models';
@@ -12,10 +15,6 @@ export function Card({title,children,subtitle,extra}:{title:string;subtitle?:str
 export function MetricTile({name,value,unit}:{name:string;value:string;unit?:string}) { return <div className="ba-tile"><span>{name}</span><strong>{value} {unit&&<small>{unit}</small>}</strong></div>; }
 export function Safe<T>(fn:()=>T):{value:T;error:null}|{value:null;error:string} {
   try { return {value:fn(),error:null}; } catch(e) {return {value:null,error:e instanceof Error?e.message:'Check the inputs.'};}
-}
-export function download(name:string,content:string,type='application/json') {
-  const url=URL.createObjectURL(new Blob([content],{type})); const a=document.createElement('a');
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function Actions({snapshot,onSave}:{snapshot:AnalysisSnapshot;onSave?:AnalysisProps['onSave']}) {
   const [notice,setNotice]=useState('');
@@ -32,7 +31,7 @@ export function Actions({snapshot,onSave}:{snapshot:AnalysisSnapshot;onSave?:Ana
   return <div className="ba-actions"><button type="button" className="ba-primary" onClick={save}><Save size={16}/>Save analysis</button><button type="button" onClick={()=>download(snapshot.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json',JSON.stringify({...snapshot,createdAt:new Date().toISOString()},null,2))}><Download size={16}/>Export JSON</button>{notice&&<span role="status">{notice}</span>}</div>;
 }
 export function Tabs<T extends string>({items,value,set}:{items:readonly T[];value:T;set:(v:T)=>void}) {
-  return <div className="ba-tabs" aria-label="Analysis views">{items.map(item=><button type="button" aria-pressed={value===item} key={item} onClick={()=>set(item)}>{item}</button>)}</div>;
+  return <SegmentedControl values={items} value={value} set={set} label="Analysis views" className="ba-tabs"/>;
 }
 export function detailsToCsv(rows:(string|number|null)[][]) {
   return rows.map(row=>row.map(cell=>'"'+String(cell??'').replaceAll('"','""')+'"').join(',')).join('\r\n');

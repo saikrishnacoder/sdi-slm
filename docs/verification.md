@@ -12,4 +12,4 @@ The Vitest suites exercise default examples, invalid inputs, conversions and eng
 
 ## Verified release
 
-The production export, standalone TypeScript check and ESLint completed successfully. Vitest passed 212 tests. Playwright passed six browser tests, including the guided study slider, answer feedback, full online readings, removal of direct Word downloads, saved scenario comparison, investment recovery and the interactive HVAC schematic.
+The production export, standalone TypeScript check and ESLint completed successfully. Vitest passed 212 tests. Playwright passed seven browser tests, including responsive logo display, dark mode, the guided study slider, answer feedback, full online readings, removal of direct Word downloads, saved scenario comparison, investment recovery and the interactive HVAC schematic.

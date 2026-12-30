@@ -1,0 +1,86 @@
+/* Source swatches sampled from the supplied SDI Net-Zero Building Challenge logo. */
+:root {
+  --sdi-navy: #21434f;
+  --sdi-blue: #1e7b97;
+  --sdi-teal: #1e9873;
+  --sdi-lime: #83b446;
+  --sdi-amber: #fbad30;
+  --sdi-coral: #cd4943;
+
+  --ink: #183946;
+  --muted: #506974;
+  --teal: #116e58;
+  --deep: var(--sdi-navy);
+  --line: #d3e0e4;
+  --panel: #fff;
+  --bg: #f2f6f8;
+  --side: #fdfefe;
+  --soft: #e1f2ed;
+  --accent: var(--sdi-amber);
+  --on-primary: #fff;
+  --error: #a53230;
+  --shadow: 0 2px 5px #21434f0b;
+
+  --nav-bg: var(--sdi-navy);
+  --nav-line: #41636d;
+  --nav-text: #e3edf1;
+  --nav-muted: #aec6ce;
+  --nav-hover: #2c535f;
+  --nav-active: #235e61;
+  --nav-accent: #86e3c1;
+  --hero-text: #fff;
+  --hero-detail: #d1e7eb;
+  --hero-button-ink: #203a46;
+  --hero-tag-bg: #183945e6;
+  --hero-tag-line: #72929c;
+  --tone-mint-bg: #def3ea;
+  --tone-mint-ink: #126a52;
+  --tone-amber-bg: #fff0cf;
+  --tone-amber-ink: #825000;
+  --tone-sky-bg: #dff0f6;
+  --tone-sky-ink: #176580;
+  --tone-clay-bg: #fce5df;
+  --tone-clay-ink: #923e36;
+  --chart-teal: #127b61;
+  --chart-blue: #237b99;
+  --chart-gold: #a76812;
+  --chart-lime: #658530;
+  --chart-coral: #b14b44;
+  --chart-muted: #6b828d;
+  --drawing-grid: #21434f13;
+  --highlight-bg: #ffedac;
+  --highlight-ink: #493718;
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --ink: #e8f2f5;
+  --muted: #b1c6cf;
+  --teal: #75ddba;
+  --line: #395562;
+  --panel: #1c3440;
+  --bg: #142935;
+  --side: #182f3b;
+  --soft: #23483f;
+  --on-primary: #102e29;
+  --error: #ffaba3;
+  --shadow: 0 2px 6px #061b2330;
+  --nav-bg: #193743;
+  --nav-line: #395763;
+  --tone-mint-bg: #214b40;
+  --tone-mint-ink: #a2e9c7;
+  --tone-amber-bg: #4e411e;
+  --tone-amber-ink: #ffda90;
+  --tone-sky-bg: #254553;
+  --tone-sky-ink: #a6deef;
+  --tone-clay-bg: #553831;
+  --tone-clay-ink: #ffb8a8;
+  --chart-teal: #70d3b0;
+  --chart-blue: #79c9de;
+  --chart-gold: #f5bd65;
+  --chart-lime: #abc97a;
+  --chart-coral: #ed958b;
+  --chart-muted: #9bb1ba;
+  --highlight-bg: #534622;
+  --highlight-ink: #fff0bf;
+  color-scheme: dark;
+}

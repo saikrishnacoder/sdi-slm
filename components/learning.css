@@ -16,14 +16,10 @@
 .learn-card-bottom { margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .8rem; font-size: .8rem; color: var(--muted); }
 .learn-card-bottom span, .learn-completed, .learn-minihead, .learn-back, .learn-button, .learn-mark { display: inline-flex; align-items: center; gap: .38rem; }
 .learn-icon { display: inline-grid; place-items: center; flex: 0 0 auto; width: 2.75rem; height: 2.75rem; border-radius: .65rem; }
-.learn-tone-mint { background: #e3f1e7; color: #296344; }
-.learn-tone-amber { background: #f5ebcf; color: #825c10; }
-.learn-tone-clay { background: #f6e6dc; color: #935237; }
-.learn-tone-sky { background: #e1edf2; color: #3a6371; }
-[data-theme=dark] .learn-tone-mint { background: #2b4a36; color: #d0eccd; }
-[data-theme=dark] .learn-tone-amber { background: #4c452b; color: #edd9a7; }
-[data-theme=dark] .learn-tone-clay { background: #543c30; color: #f1c8ad; }
-[data-theme=dark] .learn-tone-sky { background: #314750; color: #bcdde8; }
+.learn-tone-mint { background: var(--tone-mint-bg); color: var(--tone-mint-ink); }
+.learn-tone-amber { background: var(--tone-amber-bg); color: var(--tone-amber-ink); }
+.learn-tone-clay { background: var(--tone-clay-bg); color: var(--tone-clay-ink); }
+.learn-tone-sky { background: var(--tone-sky-bg); color: var(--tone-sky-ink); }
 .learn-completed, .learn-back, .learn-inline-link { color: var(--teal); font-size: .88rem; font-weight: 620; }
 .learn-back { margin-bottom: .75rem; }
 .learn-inline-link { display: inline-block; }
@@ -53,9 +49,9 @@
 .learn-block h3 { margin: 1.15rem 0 .25rem; font-size: 1.04rem; }
 .learn-block { border-radius: .25rem; }
 .learn-block p { white-space: pre-line; margin: .62rem 0; font-size: 1rem; line-height: 1.7; color: var(--ink); overflow-wrap: anywhere; }
-.learn-block.is-highlighted { background: #f8ecaf; color: #40340d; padding-inline: .35rem; }
+.learn-block.is-highlighted { background: var(--highlight-bg); color: var(--highlight-ink); padding-inline: .35rem; }
 .learn-block.is-highlighted p { color: inherit; }
-[data-theme=dark] .learn-block.is-highlighted { background: #514b2a; color: #f2edc6; }
+
 .learn-mark { color: var(--teal); margin: .3rem 0 0; }
 .learn-page-paging, .learn-pagination { padding-top: .9rem; margin-top: 1.1rem; border-top: 1px solid var(--line); }
 .learn-detail { margin: .65rem 0; border-top: 1px solid var(--line); padding-top: .65rem; }
