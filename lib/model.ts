@@ -13,8 +13,9 @@ export type Saved={id:string;title:string;kind:'Calculation'|'Analysis';unit:str
 export type Material={id:string;name:string;density:number|null;k:number|null;heat:number|null;thickness:number|null;ef:number|null;cost:number|null;year:string;region:string;source:string;boundary:string};
 export type Scenario={id:string;projectId:string;name:string;values:Record<string,number|null>;targets:Record<string,number|null>;source:string;date:string};
 export type Boq={id:string;projectId:string;name:string;unit:string;qty:number;material:number;labour:number;equipment:number;source:string;date:string};
-export type State={version:1;projects:Project[];active:string;saved:Saved[];scenarios:Scenario[];materials:Material[];boq:Boq[];bookmarks:string[];complete:string[];notes:Record<string,string>;highlights:string[];answers:Record<string,boolean>;theme:'light'|'dark';currency:'INR'|'lakh'|'crore'};
-export const initial:State={version:1,projects:[],active:'',saved:[],scenarios:[],materials:[],boq:[],bookmarks:[],complete:[],notes:{},highlights:[],answers:{},theme:'light',currency:'INR'};
+import type { Campaign } from './learning/game';
+export type State={version:1;designGames:Record<string,Campaign>;projects:Project[];active:string;saved:Saved[];scenarios:Scenario[];materials:Material[];boq:Boq[];bookmarks:string[];complete:string[];notes:Record<string,string>;highlights:string[];answers:Record<string,boolean>;theme:'light'|'dark';currency:'INR'|'lakh'|'crore'};
+export const initial:State={version:1,designGames:{},projects:[],active:'',saved:[],scenarios:[],materials:[],boq:[],bookmarks:[],complete:[],notes:{},highlights:[],answers:{},theme:'light',currency:'INR'};
 export function numberText(n:number){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:Math.abs(n)>0 && Math.abs(n)<0.01?7:3}).format(n)}
 export const metrics=[
  ['energy','Annual energy','kWh/yr'],['epi','Energy performance index','kWh/m²·yr'],['load','Cooling load','kW'],['renewable','Renewable generation','kWh/yr'],['water','Annual water demand','L/yr'],['harvest','Harvested rainwater','L/yr'],['carbon','Embodied carbon','kg CO₂e'],['operational','Operational carbon','kg CO₂e/yr'],['capex','Capital cost','INR'],['opex','Operating cost','INR/yr'],['lcc','Life-cycle cost','INR'],['comfort','Comfort hours','h/yr'],['autonomy','Water autonomy','days']

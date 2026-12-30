@@ -8,7 +8,7 @@ Use Node.js 22.12 or later and npm. From this directory, run `npm ci` and `npm r
 
 ## Use the lab
 
-1. Browse the SLM library and open a module, select a reading mode or try the guided design study.
+1. Open any of the 12 modules in the SLM library to play its three design levels. Choose a design, test it against a measured target and replay to improve your stars. Your current run, unlocked levels and best scores are saved in this browser. The study notes and guided examples are available at every level.
 2. Open a calculator from the library or engineering toolkit. Replace the labelled example inputs with the values for your exercise. Advanced mode supports available unit conversions, sensitivity and saved-run comparison. Learning mode exposes the procedure.
 3. Save a run to keep its inputs and source. Study and revision exercises use the same equations.
 4. Open the building analysis lab for a layered envelope study, critical services, monthly water balance, energy profiles, cash flow, system schematics and hazard screening. Import measured weather or external simulation outputs in the climate and analysis tools.

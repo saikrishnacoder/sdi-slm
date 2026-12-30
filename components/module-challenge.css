@@ -1,0 +1,134 @@
+.design-game {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  container-type: inline-size;
+}
+.game-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 32%);
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1rem, 4cqi, 2rem);
+  background: #21434f;
+  color: #fff;
+}
+.game-eyebrow, .game-header .game-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .7rem;
+  color: #9fe8cb;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.game-header h2 { color: #fff; font-size: clamp(1.45rem, 4cqi, 2.1rem); line-height: 1.14; margin: 0; }
+.game-header .game-context { margin: .7rem 0 0; color: #e0edf0; line-height: 1.5; }
+.challenge-diagram {
+  margin: 0;
+  color: #d5f0ef;
+  border: 1px solid #527681;
+  border-radius: 8px;
+  background-color: #193b46;
+  background-image: linear-gradient(#85aab514 1px, transparent 1px), linear-gradient(90deg, #85aab514 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.challenge-diagram svg { display: block; margin: auto; width: 100%; max-height: 8rem; }
+.challenge-diagram figcaption { font-size: .72rem; color: #d6e9ed; text-align: center; padding: .35rem .45rem; border-top: 1px solid #527681; }
+.diagram-building { fill: #386474; }
+.diagram-active { fill: #86dcb6; stroke: #28535a; }
+.diagram-inactive { fill: #476973; stroke: #99b3b9; }
+.diagram-glass { fill: #71adbe; }
+.diagram-water { fill: #72c8df; stroke: none; }
+.game-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.game-levels button {
+  display: flex; align-items: center; gap: .52rem; min-width: 0; padding: .9rem .7rem;
+  background: var(--bg); color: var(--muted); text-align: left; border: 0; border-bottom: 3px solid transparent;
+}
+.game-levels button + button { border-left: 1px solid var(--line); }
+.game-levels button[aria-current] { background: var(--soft); border-bottom-color: var(--teal); color: var(--teal); }
+.game-levels button:disabled { cursor: default; opacity: 1; }
+.game-stage-mark { flex: none; display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); font-weight: 700; font-size: .85rem; }
+.game-levels button[aria-current] .game-stage-mark { color: var(--on-primary); background: var(--teal); border-color: transparent; }
+.game-levels small, .game-levels b { display: block; line-height: 1.25; }
+.game-levels small { font-size: .68rem; }
+.game-levels b { font-size: .84rem; margin-top: .17rem; overflow-wrap: anywhere; }
+.game-body { padding: clamp(1rem, 3.5cqi, 1.65rem); }
+.game-level-heading, .game-actions, .game-result-head, .design-game footer { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+.game-level-heading, .game-result-head, .design-game footer { justify-content: space-between; }
+.game-level-heading h3, .game-body .game-brief, .game-body .game-result p { margin: 0; }
+.game-level-heading h3 { font-size: 1.3rem; line-height: 1.25; scroll-margin-top: 5rem; }
+.game-level-heading > span, .game-stars, .game-result-head strong, .game-hint, .game-lesson { display: inline-flex; align-items: center; gap: .33rem; }
+.game-level-heading > span { font-size: .8rem; font-weight: 650; color: var(--tone-amber-ink); }
+.game-body .game-brief { margin-top: .45rem; color: var(--muted); }
+.game-target { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .7rem .85rem; margin: .95rem 0 1.15rem; border-radius: .45rem; background: var(--tone-sky-bg); color: var(--tone-sky-ink); font-size: .88rem; }
+.game-target strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.game-controls { display: grid; gap: .9rem; }
+.game-choices { min-width: 0; padding: 0; margin: 0; border: none; }
+.game-choices legend { font-weight: 700; font-size: .91rem; padding: 0 0 .35rem; }
+.game-choices > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.game-choices label { display: flex; position: relative; min-width: 0; }
+.game-choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.game-choices label span { width: 100%; display: flex; gap: .4rem; align-items: center; padding: .5rem .62rem; min-height: 2.65rem; font-size: .84rem; line-height: 1.3; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; cursor: pointer; }
+.game-choices label span::before { content: ''; flex: none; width: .65rem; height: .65rem; border: 1px solid var(--muted); border-radius: 50%; }
+.game-choices label input:checked + span { background: var(--soft); border-color: var(--teal); color: var(--teal); font-weight: 700; }
+.game-choices label input:checked + span::before { background: var(--teal); border-color: var(--teal); }
+.game-choices .unavailable span { color: var(--muted); background: var(--bg); border-style: dashed; }
+.game-choices .unavailable span::before { display: none; }
+.game-choices input:disabled + span { cursor: default; }
+.game-choices svg { flex: none; }
+.design-game :focus-visible, .game-choices input:focus-visible + span { outline: 3px solid var(--chart-gold); outline-offset: 2px; }
+.game-levels button:focus-visible { outline-offset: -4px; }
+.game-actions { margin: 1rem 0; }
+.game-actions .btn, .game-actions .learn-button { min-height: 2.6rem; }
+.game-actions .btn:disabled { opacity: .54; cursor: default; }
+.game-turns, .design-game footer small { font-size: .8rem; color: var(--muted); }
+.game-hint, .game-lesson { min-height: 2.6rem; border: 0; padding: .25rem; background: transparent; color: var(--teal); font-size: .85rem; font-weight: 650; }
+.game-hint { margin-left: auto; }
+.game-hint-copy { display: flex; gap: .55rem; align-items: flex-start; padding: .65rem .85rem; background: var(--tone-amber-bg); color: var(--tone-amber-ink); border-radius: 5px; font-size: .88rem; }
+.game-hint-copy svg { flex: none; margin-top: .15rem; }
+.game-result { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-left: 4px solid var(--chart-gold); border-radius: 7px; background: var(--bg); }
+.game-result.won { border-left-color: var(--teal); }
+.game-result-head strong { color: var(--tone-amber-ink); }
+.game-result.won .game-result-head strong { color: var(--teal); }
+.game-result-head small, .game-result p { color: var(--muted); font-size: .86rem; }
+.game-stars { color: var(--chart-gold); gap: .14rem; }
+.game-value { margin-top: .45rem; font-size: clamp(1.45rem, 5cqi, 2.2rem); line-height: 1.2; font-weight: 750; font-variant-numeric: tabular-nums; }
+.game-value span { font-size: .95rem; font-weight: 600; }
+.game-track { margin: 1rem 0 .8rem; }
+.game-track-rail { height: 8px; position: relative; background: var(--line); border-radius: 6px; }
+.game-track-rail span { position: absolute; top: 0; height: 100%; border-radius: 5px; background: var(--chart-teal); }
+.game-track-rail i { position: absolute; top: 50%; transform: translate(-50%, -50%); width: .82rem; height: .82rem; border-radius: 50%; border: 2px solid var(--panel); background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.game-track figcaption { margin-top: .4rem; display: flex; justify-content: space-between; gap: .4rem; font-size: .7rem; color: var(--muted); }
+.game-track figcaption span:nth-child(2) { color: var(--teal); }
+.game-track figcaption span:nth-child(2)::before { content: ''; display: inline-block; width: .55rem; height: .55rem; margin-right: .25rem; border-radius: 2px; background: var(--chart-teal); }
+.game-readings { display: flex; gap: .6rem 1.8rem; flex-wrap: wrap; margin: .75rem 0; }
+.game-readings dt { font-size: .75rem; color: var(--muted); }
+.game-readings dd { margin: 0; font-size: .9rem; font-weight: 680; }
+.game-details { border-top: 1px solid var(--line); font-size: .85rem; margin-top: .55rem; }
+.game-details summary { padding: .7rem 0 .15rem; cursor: pointer; font-weight: 620; }
+.game-details p { margin: .65rem 0 .15rem; color: var(--muted); }
+.game-history { padding-inline-start: 1.4rem; margin: .6rem 0; }
+.game-history li { padding: .3rem; }
+.game-history b { display: block; }
+.design-game footer { padding: .45rem clamp(1rem, 3.5cqi, 1.65rem); border-top: 1px solid var(--line); background: var(--bg); }
+@container (max-width: 550px) {
+  .game-header { grid-template-columns: 1fr; gap: .75rem; }
+  .challenge-diagram { display: flex; align-items: center; gap: .5rem; }
+  .challenge-diagram svg { width: 42%; height: 4.6rem; margin: 0; }
+  .challenge-diagram figcaption { flex: 1; border: 0; text-align: left; }
+  .game-levels button { align-items: flex-start; padding: .65rem .45rem; flex-direction: column; gap: .3rem; }
+  .game-choices label span { align-items: flex-start; flex-direction: column; gap: .4rem; padding: .55rem .4rem; }
+  .game-levels b { font-size: .77rem; }
+}
+@container (max-width: 340px) {
+  .game-choices > div { grid-template-columns: 1fr; }
+  .game-choices label span { align-items: center; flex-direction: row; }
+  .game-target strong { margin-left: 0; }
+}
