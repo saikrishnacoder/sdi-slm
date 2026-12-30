@@ -5,7 +5,7 @@ The Next.js App Router exports a learning dashboard and 12 library and tool rout
 | Layer | Responsibility |
 |---|---|
 | app and components | App Router, responsive workspace, light/dark appearance, accessible dialogs, readers and report views |
-| data/curriculum.json and public/sources | Extracted, attributed passages and tables plus immutable original files |
+| data/curriculum.json and source-materials | Extracted, attributed passages and tables plus repository-only original files |
 | lib/calculations | Declarative formula registry, input domains, deterministic functions, assumptions, worked values and references |
 | lib/units | Explicit supported unit conversions |
 | lib/analysis | Layered wall, water storage, solar geometry, weather and external result processing |

@@ -11,11 +11,13 @@ import { href } from '@/lib/routes';
 import { calculators, calculate, defaultsFor } from '@/lib/calculations';
 import { Empty, Filter, Segments, Title, useItem } from './Common';
 import './learning.css';
+import {GuidedStudy} from './GuidedStudy';
+import {guidedStudies} from '@/data/guided-studies';
 
 type Module = StudyModule & Pick<CurriculumModule, 'commonMistakes' | 'glossary'>;
 const lessons = modules as Module[];
 const studyModes = ['Module quiz', 'Flashcards', 'Numerical practice', 'Formula revision', 'Review mistakes'] as const;
-const readingModes = ['Complete study', 'Quick revision', 'Office application'] as const;
+const readingModes = ['Guided study', 'Complete study', 'Quick revision', 'Office application'] as const;
 const toggle = (items: string[], key: string) => items.includes(key) ? items.filter(item => item !== key) : [...items, key];
 const cleanTitle = (s: string) => s.replace(/^\d{1,2}(?:\.\s+|\s{2,})/, '');
 
@@ -26,10 +28,15 @@ function ModuleIcon({ id }: { id: string }) {
 
 function SourceLinks({ ids }: { ids: string[] }) {
   return <div className="learn-source-list">{sources.filter(source => ids.includes(source.id)).map(source =>
-    <a key={source.id} href={source.url} download={source.filename} className="learn-source">
-      <FileText size={17} /><span>{source.title}<small>Word document · {Math.ceil(source.bytes / 1024)} KB</small></span><Download size={16} />
-    </a>
+    <Link key={source.id} href={source.url} className="learn-source"><BookOpen size={17}/><span>{source.title}<small>Read the sections online</small></span><ChevronRight size={16}/></Link>
   )}</div>;
+}
+
+function SourceReading({source}:{source:(typeof sources)[number]}) {
+  const studySections=lessons.flatMap(m=>m.sections.map(section=>({m,section,blocks:section.blocks.filter(b=>b.sourceIds.includes(source.id))}))).filter(s=>s.blocks.length);
+  const seen=new Set<string>();
+  const readings=studySections.map(s=>({...s,blocks:s.blocks.filter(b=>{const key=JSON.stringify([b.type,b.text,b.rows]);if(seen.has(key))return false;seen.add(key);return true})})).filter(s=>s.blocks.length);
+  return <div className="learn-area edition-reader"><Link className="learn-back" href="/library/"><ChevronLeft size={15}/>SLM library</Link><Title title={source.title} text="Explore this reading by section, including its examples and tables."/><div className="case-actions">{source.moduleIds.map(id=><Link key={id} href={href('library',id)}><BookOpen size={15}/>Guided study · {lessons.find(m=>m.id===id)?.shortTitle}</Link>)}</div><div className="edition-sections">{readings.map((s,i)=><details key={s.m.id+s.section.id} open={i===0}><summary>{cleanTitle(s.section.title)}</summary>{s.blocks.map((b,j)=><div className="learn-block" key={j}><ReadingBlock block={b}/></div>)}</details>)}</div></div>;
 }
 
 function Bullets({ items }: { items: string[] }) {
@@ -40,27 +47,32 @@ export function Library() {
   const item = useItem();
   const { state } = useLab();
   const [query, setQuery] = useState('');
-  const [view, setView] = useState<'All modules' | 'Bookmarked' | 'Source files'>('All modules');
+  const [view, setView] = useState<'All modules' | 'Bookmarked' | 'Reading collection'>('All modules');
+  const [trail,setTrail] = useState('All topics');
+  const trails:Record<string,string[]>={'Shape the envelope':['energy','heat-transfer','passive-design'],'Condition the space':['thermal-comfort','operative-temperature','indoor-air-quality','hvac-design','mechanical-hvac'],'Manage resources':['water','resilience'],'Compare impacts':['cost','embodied-carbon']};
+  const edition=sources.find(s=>'source-'+s.id===item);
   const selected = lessons.find(module => module.id === item);
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (text: string) => words.every(word => text.toLowerCase().includes(word));
+  if(edition)return <SourceReading source={edition}/>;
   if (selected) return <Reader key={selected.id} module={selected} />;
-  const filtered = lessons.filter(module => (view !== 'Bookmarked' || state.bookmarks.includes(module.id)) &&
+  const filtered = lessons.filter(module => (view==='Bookmarked'||trail==='All topics'||trails[trail]?.includes(module.id)) && (view !== 'Bookmarked' || state.bookmarks.includes(module.id)) &&
     matches([module.title, module.description, ...module.sections.flatMap(section => [section.title, ...section.blocks.map(block => block.text)])].join(' ')));
   const documents = sources.filter(source => matches(source.title + ' ' + source.filename));
   return <div className="learn-area">
-    <Title title="SLM library" text="Study building science through the Solar Decathlon India self-learning modules." />
-    <div className="learn-toolbar"><Segments values={['All modules', 'Bookmarked', 'Source files'] as const} value={view} set={setView} />
-      <Filter value={query} onChange={setQuery} placeholder={view === 'Source files' ? 'Find a source document' : 'Search modules and notes'} /></div>
-    {view === 'Source files' ? <>
-      <div className="learn-list-label"><h2>Original study documents</h2><span>{documents.length} files</span></div>
-      {documents.length ? <SourceLinks ids={documents.map(source => source.id)} /> : <Empty title="No matching documents">Try a module name or file title.</Empty>}
+    <Title title="SLM library" text="Choose a design question, experiment with a building decision, then explore the notes behind it." />
+    <div className="learn-toolbar"><Segments values={['All modules', 'Bookmarked', 'Reading collection'] as const} value={view} set={setView} />
+      <Filter value={query} onChange={setQuery} placeholder={view === 'Reading collection' ? 'Find a reading' : 'Search modules and notes'} /></div>
+    {view === 'Reading collection' ? <>
+      <div className="learn-list-label"><h2>Course readings</h2><span>{documents.length} readings</span></div>
+      {documents.length ? <SourceLinks ids={documents.map(source => source.id)} /> : <Empty title="No matching readings">Try a module name or reading title.</Empty>}
     </> : <>
+      {view==='All modules'&&<div className="trail-nav" aria-label="Learning paths">{['All topics',...Object.keys(trails)].map(t=><button key={t} onClick={()=>setTrail(t)} aria-pressed={trail===t}>{t}</button>)}</div>}
       <div className="learn-list-label"><h2>{view === 'Bookmarked' ? 'Bookmarked modules' : 'Learning modules'}</h2><span>{filtered.length} modules</span></div>
       {filtered.length ? <div className="learn-grid">{filtered.map(module =>
         <Link key={module.id} className="learn-card" href={href('library', module.id)}>
           <div className="learn-card-top"><ModuleIcon id={module.id} />{state.complete.includes(module.id) ? <span className="learn-completed"><Check size={14} />Completed</span> : state.bookmarks.includes(module.id) && <Bookmark size={16} fill="currentColor" />}</div>
-          <h3>{module.title}</h3><p>{module.description}</p>
+          <h3>{module.title}</h3><p>{guidedStudies[module.id].title}</p>
           <div className="learn-card-bottom"><span><BookOpen size={15} />{module.sections.length} sections</span><span><FileText size={15} />{module.sourceIds.length} sources</span></div>
         </Link>
       )}</div> : <Empty title={view === 'Bookmarked' && !query ? 'Your bookmarked modules appear here' : 'No matching modules'}>{view === 'Bookmarked' && !query ? 'Open a module and choose Bookmark to keep it here.' : 'Try a different topic or clear the search.'}</Empty>}
@@ -129,7 +141,7 @@ function RelatedTools({ module }: { module: Module }) {
 
 function Reader({ module }: { module: Module }) {
   const { state, change, notice } = useLab();
-  const [mode, setMode] = useState<typeof readingModes[number]>('Complete study');
+  const [mode, setMode] = useState<typeof readingModes[number]>('Guided study');
   const [index, setIndex] = useState(0);
   const [marking, setMarking] = useState(false);
   const section = module.sections[index];
@@ -147,6 +159,7 @@ function Reader({ module }: { module: Module }) {
     <div className="learn-reader-layout">
       <div className="learn-reader-main" id="learning-reader">
         <Segments values={readingModes} value={mode} set={setMode} />
+        {mode === 'Guided study' && <GuidedStudy key={module.id} id={module.id} onRead={()=>readSection(0)}/>}
         {mode === 'Complete study' && <article className="learn-pane">
           <div className="learn-reading-head"><span>Section {index + 1} of {module.sections.length}</span><button className="learn-button compact" aria-pressed={marking} onClick={() => setMarking(!marking)}><Highlighter size={15} />{marking ? 'Finish highlighting' : 'Highlight'}</button></div>
           <h2>{cleanTitle(section.title)}</h2>
@@ -182,7 +195,7 @@ function Reader({ module }: { module: Module }) {
         <button className="learn-button wide" aria-pressed={complete} onClick={() => {
           change(s => ({ ...s, complete: toggle(s.complete, module.id) })); notice(complete ? 'Module marked as in progress.' : 'Module completed.');
         }}><Check size={16} />{complete ? 'Completed' : 'Mark module complete'}</button>
-      </div><div className="learn-pane"><h2>Original documents</h2><SourceLinks ids={module.sourceIds} /></div></aside>
+      </div><div className="learn-pane"><h2>Source readings</h2><SourceLinks ids={module.sourceIds} /></div></aside>
     </div>
   </div>;
 }

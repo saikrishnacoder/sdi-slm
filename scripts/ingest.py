@@ -1,6 +1,6 @@
 """Build the SLM library from the supplied Word files, using only Python's standard library.
 
-Run python scripts/ingest.py --source-dir PATH. With no argument, use public/sources.
+Run python scripts/ingest.py --source-dir PATH. With no argument, use source-materials.
 """
 from __future__ import annotations
 
@@ -414,7 +414,7 @@ def build(source_dir):
     modules = {mid: dict(id=mid, **copy.deepcopy(content)) for mid, content in MODULES.items()}
     records = []
     statistics = []
-    target_dir = ROOT / "public" / "sources"
+    target_dir = ROOT / "source-materials"
     target_dir.mkdir(parents=True, exist_ok=True)
     for mid, filenames in SOURCES.items():
         module = modules[mid]
@@ -445,7 +445,7 @@ def build(source_dir):
                 mids.extend(["operative-temperature", "indoor-air-quality"])
             name = stem.replace("_", " ").replace("Cost Affordability", "Cost and Affordability")
             records.append(dict(
-                id=sid, title=name, filename=filename, url="/sources/" + filename,
+                id=sid, title=name, filename=filename, url="/library/?item=source-" + sid,
                 moduleIds=mids, paragraphs=paragraphs, tables=tables, bytes=len(original),
                 sha256=hashlib.sha256(original).hexdigest(), frontMatter=front, media=media,
             ))
@@ -465,7 +465,7 @@ def build(source_dir):
     (ROOT / "data" / "curriculum.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = [
         "# Source content coverage", "",
-        f"All {len(records)} original Word documents are available under `public/sources/`. "
+        f"All {len(records)} original Word documents are available under `source-materials/`. "
         f"The library contains {len(modules)} learning modules. Two focus modules reuse selected "
         "parts of the thermal comfort series for operative temperature and indoor air quality.", "",
         "## Source inventory", "",
@@ -500,5 +500,5 @@ def build(source_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-dir", type=Path, default=ROOT / "public" / "sources")
+    parser.add_argument("--source-dir", type=Path, default=ROOT / "source-materials")
     build(parser.parse_args().source_dir)

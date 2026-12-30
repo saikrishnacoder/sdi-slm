@@ -16,9 +16,12 @@ test('a learner can save and export a verified calculation without project setup
  await page.goto('/reports/');await page.getByLabel('Report type').selectOption('Saved calculation or analysis');
  await expect(page.locator('article')).toContainText('120');const download=page.waitForEvent('download');await page.getByRole('button',{name:'JSON',exact:true}).click();expect((await download).suggestedFilename()).toContain('Energy Performance Index');
 });
-test('mobile navigation and source documents',async({page,request})=>{
+test('mobile navigation and online source readings',async({page,request})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Open navigation'}).click();await page.getByRole('navigation').getByRole('link',{name:'SLM library'}).click();
  await page.goto('/library/?item=energy');await expect(page.locator('main h1')).toContainText(/energy/i);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
- const res=await request.get('/sources/Energy_Performance_Complete_Guide.docx');expect(res.ok()).toBeTruthy();
+ await page.getByRole('link',{name:/Energy Performance Complete Guide/i}).first().click();
+ await expect(page.locator('.edition-sections details[open]').first()).toBeVisible();
+ await expect(page.locator('a[href$=".docx"]')).toHaveCount(0);
+ const res=await request.get('/sources/Energy_Performance_Complete_Guide.docx');expect(res.status()).toBe(404);
 });

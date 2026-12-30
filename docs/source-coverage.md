@@ -1,6 +1,6 @@
 # Source content coverage
 
-All 20 original Word documents are available under `public/sources/`. The library contains 12 learning modules. Two focus modules reuse selected parts of the thermal comfort series for operative temperature and indoor air quality.
+All 20 original Word documents are available under `source-materials/`. The library contains 12 learning modules. Two focus modules reuse selected parts of the thermal comfort series for operative temperature and indoor air quality.
 
 ## Source inventory
 
